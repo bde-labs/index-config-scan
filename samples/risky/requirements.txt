@@ -1,0 +1,2 @@
+--extra-index-url https://user:EXAMPLE-NOT-A-TOKEN@localhost/simple/
+requests==2.0.0

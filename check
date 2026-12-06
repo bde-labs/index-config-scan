@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Offline check for index-config-scan: unit tests, then the CLI on the committed sample trees.
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+python3 -B -m index_config_scan --root samples/clean --internal-scope @acme-internal --internal-prefix Acme. >/dev/null || fail=1
+python3 -B -m index_config_scan --root samples/risky --internal-scope @acme-internal --internal-prefix Acme. >/dev/null
+[ $? -eq 1 ] || { echo "expected exit 1 for samples/risky"; fail=1; }
+python3 -B -m index_config_scan --root samples/bad-toml >/dev/null 2>&1
+[ $? -eq 2 ] || { echo "expected exit 2 for samples/bad-toml"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail

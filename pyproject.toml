@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "index-config-scan"
+version = "0.1.0"
+description = "Scan package index configurations for unsafe registry settings."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["security", "packages", "registry", "configuration"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Topic :: Security"]
+dependencies = []
+
+[project.scripts]
+index-config-scan = "index_config_scan.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/index-config-scan"
+Repository = "https://github.com/bde-labs/index-config-scan"
+Issues = "https://github.com/bde-labs/index-config-scan/issues"
+
+[tool.setuptools.packages.find]
+include = ["index_config_scan*"]
